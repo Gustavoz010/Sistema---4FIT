@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro Personal - MFIT Personal</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #54059f, #7d1977);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .register-card {
+      background: #111;
+      border-radius: 15px;
+      padding: 40px 30px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+    .register-card h2 {
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+    .form-control {
+      border-radius: 30px;
+      padding: 12px 15px;
+      background: #8c33c9; /* tom diferenciado */
+      border: none;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    .form-control::placeholder {
+      color: #e0c0ff;
+    }
+    .form-control:focus {
+      background-color: #8c33c9 !important;
+      color: #fff;
+      box-shadow: 0 0 5px #54059f;
+    }
+    .btn-mfit {
+      background: #7d1977;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 30px;
+      width: 100%;
+      margin-bottom: 15px;
+      transition: 0.3s;
+      font-size: 1.1rem;
+    }
+    .btn-mfit:hover {
+      background: #54059f;
+    }
+    .small-text {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+    a {
+      color: #7d1977;
+      text-decoration: none;
+    }
+    a:hover {
+      color: #54059f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-card">
+    <h2>Cadastro Personal</h2>
+    <form>
+      <input type="text" class="form-control" placeholder="Nome completo">
+      <input type="email" class="form-control" placeholder="Email">
+      <input type="password" class="form-control" placeholder="Senha">
+      <input type="password" class="form-control" placeholder="Confirmar senha">
+      <button class="btn btn-mfit" type="submit">Criar Conta</button>
+    </form>
+    <div class="small-text mt-2">
+      <a href="personal.html">Já tem conta? Faça login</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

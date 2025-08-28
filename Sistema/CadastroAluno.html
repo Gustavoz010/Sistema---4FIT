@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro</title>
+  <link rel="shortcut icon" type="imagex/png" href="4FIT.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #54049f, #7d1977);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 0 10px; 
+    }
+    .container {
+      max-width: 420px;
+      width: 100%; 
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+    h2 { margin-bottom: 25px; color: #54049f; }
+    .input-group { position: relative; margin-bottom: 20px; }
+    .input-group input {
+      width: 100%; 
+      padding: 12px 40px 12px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .input-group input:focus {
+      border-color: #54049f;
+      box-shadow: 0 0 5px rgba(84, 4, 159, 0.5);
+      outline: none;
+    }
+    .input-group i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #54049f;
+    }
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+    }
+    .checkbox-container input {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+    }
+    button {
+      background: linear-gradient(45deg, #54049f, #7d1977);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .resultado { margin-top: 20px; font-weight: bold; color: green; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px);} to { opacity: 1; transform: translateY(0);} }
+    @media(max-width: 480px) { .container { width: 100%; padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>CADASTRO PERSONAL</h2>
+    <form id="formCadastro" action="#" method="POST">
+      <div class="input-group">
+        <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" name="email" placeholder="Email" required>
+        <i class="fas fa-envelope"></i>
+      </div>
+      <div class="input-group">
+        <input type="password" id="senha" name="senha" placeholder="Senha" required>
+        <i class="fas fa-lock"></i>
+      </div>
+      <div class="input-group">
+        <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999" required maxlength="15">
+        <i class="fas fa-phone"></i>
+      </div>
+      <div class="input-group">
+        <input type="date" id="Data" name="data_nascimento" required>
+        <i class="fas fa-calendar-alt"></i>
+      </div>
+      <div class="checkbox-container">
+        <input type="checkbox" id="termos" required>
+        <label for="termos">Concordo com os termos de uso.</label>
+      </div>
+      <button type="submit">Cadastrar</button>
+    </form>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('formCadastro');
+    const resultado = document.getElementById('resultado');
+    const telefoneInput = document.getElementById('telefone');
+
+    // Máscara automática do telefone
+    telefoneInput.addEventListener('input', function () {
+      let valor = telefoneInput.value.replace(/\D/g, ''); // remove tudo que não é número
+
+      // limite máximo de 11 dígitos
+      if (valor.length > 11) valor = valor.slice(0, 11);
+
+      if (valor.length > 6) {
+        // Formato final: (XX) XXXXX-XXXX
+        valor = valor.replace(/^(\d{2})(\d{1,5})(\d{1,4})$/, '($1) $2-$3');
+      } else if (valor.length > 2) {
+        // Formato intermediário: (XX) XXXX ou (XX) XXXXX
+        valor = valor.replace(/^(\d{2})(\d{1,5})$/, '($1) $2');
+      } else {
+        // Apenas DDD parcial: (XX
+        valor = valor.replace(/^(\d{0,2})$/, '($1');
+      }
+
+      telefoneInput.value = valor;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const termos = document.getElementById('termos');
+      const dataNascimento = document.getElementById('Data').value;
+
+      if (!termos.checked) {
+        alert('Você deve concordar com os termos de uso.');
+        return;
+      }
+
+      // Validação de idade mínima de 18 anos
+      const hoje = new Date();
+      const nascimento = new Date(dataNascimento);
+      let idade = hoje.getFullYear() - nascimento.getFullYear();
+      const mesDiff = hoje.getMonth() - nascimento.getMonth();
+      if (mesDiff < 0 || (mesDiff === 0 && hoje.getDate() < nascimento.getDate())) idade--;
+
+      if (idade < 18) {
+        alert('Você deve ter pelo menos 18 anos para se cadastrar.');
+        return;
+      }
+
+      resultado.textContent = "Cadastro realizado com sucesso! ✅";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
